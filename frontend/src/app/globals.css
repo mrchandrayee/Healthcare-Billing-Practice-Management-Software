@@ -1,0 +1,205 @@
+/** **************************************
+* Fonts: Using Google Fonts instead of @fontsource for now
+*************************************** */
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* HMS Color Palette */
+    --primary-lighter: 200 100% 91%;
+    --primary-light: 152 82% 62%;
+    --primary-main: 160 100% 33%;
+    --primary-dark: 168 100% 25%;
+    --primary-darker: 180 100% 16%;
+    
+    --secondary-lighter: 270 100% 92%;
+    --secondary-light: 270 100% 76%;
+    --secondary-main: 270 100% 59%;
+    --secondary-dark: 270 85% 42%;
+    --secondary-darker: 270 85% 31%;
+    
+    --success-lighter: 120 95% 90%;
+    --success-light: 142 76% 69%;
+    --success-main: 142 71% 45%;
+    --success-dark: 142 72% 29%;
+    --success-darker: 142 91% 20%;
+    
+    --warning-lighter: 48 100% 90%;
+    --warning-light: 48 100% 70%;
+    --warning-main: 43 100% 50%;
+    --warning-dark: 35 100% 36%;
+    --warning-darker: 28 100% 24%;
+    
+    --error-lighter: 14 100% 91%;
+    --error-light: 14 100% 74%;
+    --error-main: 9 100% 59%;
+    --error-dark: 4 85% 41%;
+    --error-darker: 4 85% 28%;
+    
+    --grey-50: 180 9% 98%;
+    --grey-100: 220 14% 96%;
+    --grey-200: 220 13% 91%;
+    --grey-300: 216 12% 84%;
+    --grey-400: 218 11% 65%;
+    --grey-500: 220 9% 46%;
+    --grey-600: 215 14% 34%;
+    --grey-700: 217 19% 27%;
+    --grey-800: 215 28% 17%;
+    --grey-900: 221 39% 11%;
+    
+    /* Semantic colors based on HMS palette */
+    --background: var(--grey-50);
+    --foreground: var(--grey-800);
+    --card: 0 0% 100%;
+    --card-foreground: var(--grey-800);
+    --popover: 0 0% 100%;
+    --popover-foreground: var(--grey-800);
+    --primary: var(--primary-main);
+    --primary-foreground: 0 0% 100%;
+    --secondary: var(--grey-100);
+    --secondary-foreground: var(--grey-800);
+    --muted: var(--grey-100);
+    --muted-foreground: var(--grey-600);
+    --accent: var(--grey-100);
+    --accent-foreground: var(--grey-800);
+    --destructive: var(--error-main);
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--grey-300);
+    --input: var(--grey-300);
+    --ring: var(--primary-main);
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: var(--grey-900);
+    --foreground: 0 0% 100%;
+    --card: var(--grey-800);
+    --card-foreground: 0 0% 100%;
+    --popover: var(--grey-800);
+    --popover-foreground: 0 0% 100%;
+    --primary: var(--primary-light);
+    --primary-foreground: var(--grey-900);
+    --secondary: var(--grey-800);
+    --secondary-foreground: 0 0% 100%;
+    --muted: var(--grey-800);
+    --muted-foreground: var(--grey-400);
+    --accent: var(--grey-800);
+    --accent-foreground: 0 0% 100%;
+    --destructive: var(--error-dark);
+    --destructive-foreground: 0 0% 100%;
+    --border: var(--grey-700);
+    --input: var(--grey-700);
+    --ring: var(--primary-light);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    height: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  body,
+  #root,
+  #__next {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 100%;
+    flex-direction: column;
+    @apply bg-background text-foreground;
+    font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  
+  img {
+    max-width: 100%;
+    vertical-align: middle;
+  }
+  
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+  }
+  
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: none;
+  }
+  
+  input[type='number']::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+  }
+  
+  input[type='number']::-webkit-inner-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+  }
+}
+
+@layer components {
+  /* HMS-style typography classes */
+  .text-h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight;
+    font-family: 'Barlow', sans-serif;
+  }
+  
+  .text-h2 {
+    @apply text-3xl md:text-4xl lg:text-5xl font-extrabold leading-tight;
+    font-family: 'Barlow', sans-serif;
+  }
+  
+  .text-h3 {
+    @apply text-2xl md:text-3xl lg:text-4xl font-bold leading-normal;
+    font-family: 'Barlow', sans-serif;
+  }
+  
+  .text-h4 {
+    @apply text-xl md:text-2xl lg:text-2xl font-bold leading-normal;
+  }
+  
+  .text-h5 {
+    @apply text-lg md:text-xl lg:text-xl font-bold leading-normal;
+  }
+  
+  .text-h6 {
+    @apply text-base md:text-lg lg:text-lg font-semibold leading-relaxed;
+  }
+  
+  .text-subtitle1 {
+    @apply text-base font-semibold leading-normal;
+  }
+  
+  .text-subtitle2 {
+    @apply text-sm font-semibold leading-snug;
+  }
+  
+  .text-body1 {
+    @apply text-base leading-normal;
+  }
+  
+  .text-body2 {
+    @apply text-sm leading-snug;
+  }
+  
+  .text-caption {
+    @apply text-xs leading-normal;
+  }
+  
+  .text-overline {
+    @apply text-xs font-bold leading-normal uppercase tracking-wide;
+  }
+  
+  .text-button {
+    @apply text-sm font-bold leading-normal;
+  }
+}

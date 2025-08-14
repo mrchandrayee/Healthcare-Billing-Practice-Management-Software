@@ -1,0 +1,25 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+alembic
+psycopg2-binary
+python-multipart
+python-jose[cryptography]
+passlib[bcrypt]
+python-decouple
+pydantic[email]
+pydantic-settings
+httpx
+celery
+redis
+reportlab
+openpyxl
+pandas
+python-dateutil
+# Healthcare Claims Processing
+edipy
+x12-edi-tools          
+python-hl7 
+# Additional security for healthcare data
+cryptography
+bcrypt
